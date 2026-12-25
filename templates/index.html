@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maç Taktik Analisti</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>⚽ Maç Taktik Analisti</h1>
+      <p class="subtitle">Maç istatistiklerini yapıştır, veriye sadık bir taktik analiz al.</p>
+    </header>
+
+    <form method="POST" class="card">
+      <label for="match_data">Maç verileri (serbest metin)</label>
+      <textarea id="match_data" name="match_data" rows="9"
+        placeholder="Örn: Bugün Yıldızspor Deniz FK'yı 2-1 yendi. Topu daha çok onlar tuttu (%62), 15 şut çektiler...">{{ raw_text }}</textarea>
+      <button type="submit">Analiz Et</button>
+    </form>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if sections %}
+      <section class="results">
+        {% for s in sections %}
+          <article class="result-card">
+            <h2>{{ s.title }}</h2>
+            <p>{{ s.body }}</p>
+          </article>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    <footer>
+      <p>Prompt Engineering dönem projesi · Veriye sadık LLM ajanı</p>
+    </footer>
+  </main>
+</body>
+</html>
